@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>毅阳 Yearn</title>
+    <style>
+        :root {
+            /* 颜色定义：深色模式 */
+            --bg-color: #0c0c0e;
+            --text-main: #ffffff;
+            --text-dim: #71717a;
+            /* 标题渐变色 */
+            --accent-gradient: linear-gradient(135deg, #a5b4fc, #818cf8);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* 定义流光动画关键帧 */
+        @keyframes gradient-flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* 极简背景装饰 */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(129, 140, 248, 0.05) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        /* 主体内容容器 */
+        main {
+            text-align: center;
+            padding: 20px;
+            z-index: 1;
+        }
+
+        .hero-section {
+            margin-bottom: 40px;
+        }
+
+        /* 毅阳 Yearn 标题 */
+        h1 {
+            font-size: clamp(3rem, 10vw, 4.5rem);
+            margin: 0;
+            /* 修改为多色流动渐变：增加了紫色和深蓝色系，使流动更明显 */
+            background: linear-gradient(-45deg, #a5b4fc, #818cf8, #6366f1, #c084fc, #a5b4fc);
+            background-size: 300%; /* 放大背景尺寸以便移动 */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            letter-spacing: -2px;
+            /* 应用动画：6秒循环一次 */
+            animation: gradient-flow 6s ease infinite;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            margin-top: 15px;
+            letter-spacing: 2px;
+            font-weight: 300;
+        }
+
+        /* GitHub 跳转按钮 */
+        .github-btn {
+            display: inline-flex;
+            align-items: center;
+            background: #1c1c1f;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 14px;
+            font-size: 1rem;
+            text-decoration: none;
+            border: 1px solid #27272a;
+            transition: var(--transition);
+        }
+
+        .github-btn:hover {
+            background: #27272a;
+            border-color: #3f3f46;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .github-btn svg {
+            margin-right: 12px;
+            fill: currentColor;
+        }
+
+        /* 页脚备案信息区域 */
+        footer {
+            position: absolute;
+            bottom: 40px;
+            width: 100%;
+            text-align: center;
+            color: var(--text-dim);
+            font-size: 0.75rem;
+            line-height: 2;
+        }
+
+        .beian-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 8px;
+        }
+
+        .beian-link {
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .beian-link:hover {
+            color: var(--text-main);
+        }
+
+        /* 公安备案图标 */
+        .beian-icon {
+            width: 14px;
+            height: 14px;
+            margin-right: 5px;
+        }
+
+        .copyright {
+            opacity: 0.6;
+            letter-spacing: 1px;
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 600px) {
+            body { justify-content: flex-start; padding-top: 25vh; }
+            footer { position: relative; bottom: 0; margin-top: 100px; padding-bottom: 40px; }
+            .beian-group { flex-direction: column; gap: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <main>
+        <section class="hero-section">
+            <h1>毅阳 Yearn</h1>
+            <p class="subtitle">ShangCloud开发/维护 | 后端研究</p>
+        </section>
+
+        <!-- 指向 YearnstudioHorizon 组织 -->
+        <a href="https://github.com/YearnstudioHorizon" class="github-btn" target="_blank" rel="noopener noreferrer">
+            <svg height="20" width="20" viewBox="0 0 16 16">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+            </svg>
+            GitHub
+        </a>
+    </main>
+
+    <footer>
+        <div class="beian-group">
+            <!-- ICP备案链接 -->
+            <a class="beian-link" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">
+                陕ICP备2025060081号-1
+            </a>
+            <!-- 公安备案链接 -->
+            <a class="beian-link" href="https://beian.mps.gov.cn/#/query/webSearch?code=61030402000125" target="_blank" rel="noopener noreferrer">
+                <img class="beian-icon" src="https://vip.123pan.cn/1814376442/url/beian.png" alt="公安备案图标">
+                陕公网安备61030402000125号
+            </a>
+        </div>
+        <div class="copyright">
+            © 2020-2026 毅阳 Yearn
+        </div>
+    </footer>
+
+</body>
+</html>
